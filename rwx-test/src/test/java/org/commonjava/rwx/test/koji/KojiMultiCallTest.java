@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 import static junit.framework.TestCase.assertEquals;
+import static junit.framework.TestCase.assertNull;
 import static junit.framework.TestCase.assertTrue;
 
 /**
@@ -189,6 +190,17 @@ public class KojiMultiCallTest
         Map<String, Object> data2_1Map = (Map<String, Object>) data2_1;
         assertEquals( "jb-bxms-6.3-candidate", data2_1Map.get( "name" ) );
         assertEquals( 8829, data2_1Map.get( "id" ) );
+    }
+
+    @Test
+    public void parseMultiCallGetRPMResponseWithNilMembers() throws Exception
+    {
+        String source = getXMLString( "kojiMulticallGetRPMResponse" );
+        MultiCallResponse parsed =
+                        new RWXMapper().parse( new ByteArrayInputStream( source.getBytes( StandardCharsets.UTF_8 ) ), MultiCallResponse.class );
+
+        List<MultiCallValueObj> valueObjs = parsed.getValueObjs();
+        assertEquals( 1, valueObjs.size() );
     }
 
 }
