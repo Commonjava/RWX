@@ -39,12 +39,20 @@ public enum ValueType
         @Override
         public String toString( final Object value ) throws CoercionException
         {
+            if ( value == null )
+            {
+                return null;
+            }
             throw new CoercionException( "Cannot coerce STRUCT types." );
         }
 
         @Override
         public Object fromString( final String value ) throws CoercionException
         {
+            if ( value == null )
+            {
+                return null;
+            }
             throw new CoercionException( "Cannot coerce STRUCT types." );
         }
     }, Map.class, XmlRpcConstants.STRUCT ),
@@ -54,12 +62,20 @@ public enum ValueType
         @Override
         public String toString( final Object value ) throws CoercionException
         {
+            if ( value == null )
+            {
+                return null;
+            }
             throw new CoercionException( "Cannot coerce ARRAY types." );
         }
 
         @Override
         public Object fromString( final String value ) throws CoercionException
         {
+            if ( value == null )
+            {
+                return null;
+            }
             throw new CoercionException( "Cannot coerce ARRAY types." );
         }
     }, List.class, XmlRpcConstants.ARRAY ),
@@ -72,6 +88,11 @@ public enum ValueType
             return Nil.NIL_VALUE;
         }
 
+        @Override
+        public String toString( final Object value )
+        {
+            return null;
+        }
     }, Nil.class, "nil" ),
 
     INT( new ValueCoercion( "INT-to-String" )
@@ -108,12 +129,12 @@ public enum ValueType
         }
 
         /**
-         * If the value is of type Integer, convert it to Long
+         * If the value is of type Integer, convert it to Long, or null if nil.
          */
         @Override
         public Object upgradeCast( Object value )
         {
-            if ( value instanceof Long )
+            if ( value == null || value instanceof Long )
             {
                 return value;
             }
